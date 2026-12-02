@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://orbo.silvaquieta.com/sitemap.xml
