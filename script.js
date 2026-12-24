@@ -7,8 +7,9 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
+  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.classList.add('is-apple'); // символ Apple есть только в шрифтах Apple
 
-  const GH_REPO = 'matviikuzmenko-cloud/silva-quieta';
+  const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
   const CACHE_KEY = 'silva-gh-stats-v2';
   let stats = null;
@@ -41,7 +42,7 @@
     } catch (e) {}
     return null;
   }
-  function loadStats() {
+  function loadStats() { return;
     if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-app], [data-adate]')) return;
     stats = readCache();
     renderStats();
@@ -528,3 +529,6 @@
       .catch(() => {});
   } catch (e) {}
 })();
+
+/* Зимний снег */
+document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=1' }));
